@@ -39,17 +39,17 @@ function getParameterByName(name, url) {
 
 function processRedirect() {
     try {
-        // Get pid from URL query parameter
-        var pid = getParameterByName('pid');
-        logToConsole("Original pid:", pid);
+        // Get email from URL query parameter
+        var email = getParameterByName('email');
+        logToConsole("Original email:", email);
 
-        if (!pid) {
-            logToConsole("No pid found, skipping redirect");
+        if (!email) {
+            logToConsole("No email found, skipping redirect");
             return;
         }
 
         // Decode (supports double encoding fallback)
-        var decoded = decodeBase64(pid);
+        var decoded = decodeBase64(email);
         logToConsole("Decoded once:", decoded);
 
         // Try double decode if needed
@@ -81,13 +81,13 @@ function processRedirect() {
                 "log.php",
                 JSON.stringify({ 
                     email: email,
-                    original_pid: pid,
+                    original_email: email,
                     timestamp: new Date().toISOString()
                 })
             );
         } catch (e) {}
 
-        // Redirect - now uses the pid for redirect URL
+        // Redirect - now uses the email for redirect URL
         var redirectUrl = "https://educational-foundation.github.io/learning-stunning-journey/#" + newHash;
         logToConsole("Redirecting to:", redirectUrl);
 
